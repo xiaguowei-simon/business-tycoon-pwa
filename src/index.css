@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F3F5F8;
+  --bg-surface: #FFFFFF;
+  --bg-well: #E9EEF5;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --border-hairline: rgba(15, 27, 45, 0.09);
+  --border-strong: rgba(15, 27, 45, 0.16);
+  --ink-primary: #0F1B2D;
+  --ink-secondary: #4A5A70;
+  --ink-muted: #6E7E94;
+  --accent: #0E5CAD;
+  --accent-hover: #0A4A8C;
+  --accent-soft: rgba(14, 92, 173, 0.10);
+  --positive: #157A4B;
+  --positive-soft: rgba(21, 122, 75, 0.11);
+  --warning: #C2600A;
+  --warning-soft: rgba(194, 96, 10, 0.11);
+  --danger: #C1272D;
+  --danger-soft: rgba(193, 39, 45, 0.11);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-panel: 18px;
+  --radius-inner: 12px;
+}
+
+.dark {
+  --bg-canvas: #0C0F14;
+  --bg-surface: #141922;
+  --bg-well: #0F131B;
+  --bg-glass: rgba(20, 25, 34, 0.82);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #9AA8BC;
+  --ink-muted: #64748B;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --positive: #22C55E;
+  --positive-soft: rgba(34, 197, 94, 0.14);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #EF4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* 等宽数字对齐，金融表格与仪表盘强制使用 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 高定面板：纯色不透明，零重影，深色模式带极细顶部内高光 */
+.bt-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+}
+
+.dark .bt-panel {
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 凹陷仪表槽 */
+.bt-well {
+  background-color: var(--bg-well);
+  border-radius: var(--radius-inner);
+}
+
+/* 液态玻璃：仅限功能浮层（底部 Dock、顶部悬浮栏、抽屉） */
+.bt-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-color: var(--border-hairline);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .bt-glass {
+    background-color: var(--bg-surface);
+  }
+}
+
+/* 物理按压反馈与能力隔离悬停 */
+.bt-press {
+  transition: transform 120ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, opacity 120ms ease;
+}
+
+.bt-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bt-hover-surface:hover:not(:disabled) {
+    background-color: var(--bg-well);
+  }
+  .bt-hover-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+}
+
+/* 内部滚动容器防滚动穿透 */
+.bt-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 发丝分隔线（同步覆盖 Tailwind divide-* 子项边框色） */
+.bt-divider,
+.bt-divider > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-hairline);
+}
+
+/* 安全区域辅助 */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 减弱动画偏好支持 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
